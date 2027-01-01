@@ -1,0 +1,30 @@
+# Local configuration
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+# Personal notes and unreleased media
+/private/
+/raw/
+/rushes/
+/_suivi/
+# Dependencies and local builds
+node_modules/
+.venv/
+__pycache__/
+.cache/
+dist/
+build/
+.next/
+coverage/
+*.log
+
+# Local agent guidance for private project notes
+/AGENTS.md
+/CLAUDE.md
+# Blender scene, rebuilt by blender/build.py (stores local file paths)
+*.blend
+*.blend1

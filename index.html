@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Made of · See it made of anything</title>
+    <meta name="description" content="Point your camera at anything and see a bag made of it. Mix materials part by part, then place the bag on your table." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="See it made of anything" />
+    <meta property="og:description" content="Point your camera at anything and see a bag made of it. Then place it on your table." />
+    <meta property="og:url" content="https://madeof.dzadu.dev/" />
+    <meta property="og:image" content="https://madeof.dzadu.dev/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23252320'/%3E%3Ctext x='24' y='35' text-anchor='middle' font-size='32' fill='white' font-family='Georgia'%3EM%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header>
+      <h1 class="brand"><span class="logo">MADE OF</span><span class="tagline">See it made of anything</span></h1>
+      <div class="actions">
+        <div class="undo">
+          <button type="button" data-act="undo" data-icon="undo" title="Undo" disabled></button>
+          <button type="button" data-act="redo" data-icon="redo" title="Redo" disabled></button>
+        </div>
+        <button type="button" class="primary" data-act="ar" data-icon="ar"><span class="long">Place it in your room</span><span class="short">In your room</span></button>
+      </div>
+    </header>
+    <main>
+      <div class="stage" id="stage" role="application" aria-label="3D tote bag. Drag to turn it, tap a part to change it.">
+        <div id="finder"><video playsinline muted aria-label="Live camera view"></video><span id="finderpart"></span></div>
+        <div class="tools">
+          <button type="button" data-act="picture" data-icon="download" title="Save a picture"></button>
+          <button type="button" data-act="expand" data-icon="expand" title="Expand the view"></button>
+        </div>
+        <div id="toast" role="status" aria-live="polite"></div>
+        <div class="viewbar" id="viewbar">
+          <button type="button" data-act="spin" data-icon="spin" title="Turn automatically" aria-pressed="false"></button>
+          <b></b>
+          <button type="button" data-view="front">Front</button><button type="button" data-view="angle" title="Three-quarter view">Angle</button><button type="button" data-view="side">Side</button><button type="button" data-view="back">Back</button>
+          <b></b>
+          <button type="button" data-act="zoomout" data-icon="minus" title="Zoom out"></button>
+          <button type="button" data-act="zoomin" data-icon="plus" title="Zoom in"></button>
+        </div>
+        <div class="viewbar" id="livebar">
+          <button type="button" class="keep" data-act="keep" data-icon="check">Keep this material</button>
+          <button type="button" data-act="stop">Stop</button>
+        </div>
+      </div>
+      <aside id="panel" aria-label="Materials">
+        <div class="panelhead">
+          <div class="row title"><h2 id="bagname">Canvas tote</h2><button type="button" data-act="shuffle" data-icon="shuffle" title="Surprise me"></button></div>
+          <div class="models" id="models" role="group" aria-label="Choose a bag"></div>
+          <div class="tabs" id="tabs" role="group" aria-label="Part of the bag"></div>
+        </div>
+        <div id="options"></div>
+      </aside>
+    </main>
+
+    <dialog id="crop" aria-labelledby="crop-title">
+      <form method="dialog">
+        <h2 id="crop-title">Frame the material</h2>
+        <p>Center what you want to see. It then repeats across the part.</p>
+        <canvas width="640" height="640" tabindex="0" aria-label="Crop. Use the arrow keys to move it."></canvas>
+        <label>Zoom <input type="range" name="zoom" min="1" max="5" step="0.01" value="1" /></label>
+        <label>Straighten <input type="range" name="angle" min="-45" max="45" step="0.5" value="0" /></label>
+        <div class="vactions">
+          <button class="outline" value="cancel">Cancel</button>
+          <button class="primary" value="apply">Use it</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="room" aria-labelledby="room-title"></dialog>
+    <div id="overlay" hidden>
+      <p id="hint"></p>
+      <div class="viewbar">
+        <button type="button" data-ar="move">Move it</button>
+        <button type="button" data-ar="size">Real size</button>
+        <b></b>
+        <button type="button" data-ar="close">Done</button>
+      </div>
+    </div>
+    <input type="file" id="photo" accept="image/*" hidden />
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
